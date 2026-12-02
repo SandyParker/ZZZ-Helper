@@ -197,16 +197,19 @@ class ArmorerSelect(discord.ui.Select):
             lines.append("```")
             lines.append(f"{'CR Rolls':>8} | {'CD Rolls':>8} | {'Total %':>8}")
             lines.append("-" * 30)
-            found = False
-            for cr_rolls in range(0, 10):
-                for cd_rolls in range(0, 10):
+            cr_rolls = 0
+            while True:
+                cd_rolls = 0
+                while True:
                     gained = cr_rolls * CR_RATE_PER_ROLL + cd_rolls * CR_DMG_EFFECTIVE
                     if gained >= needed:
                         lines.append(f"{cr_rolls:>8} | {cd_rolls:>8} | {gained:>7.1f}%")
                         found = True
                         break
-                if found and cr_rolls > 0:
+                    cd_rolls+=1
+                if cd_rolls == 0:
                     break
+                cr_rolls+=1
             lines.append("```")
         else:
             lines.append(f"\n**Already above 200%!**")
